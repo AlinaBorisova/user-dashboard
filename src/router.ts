@@ -24,6 +24,20 @@ export const router = createBrowserRouter([
           {
             path: "/dashboard",
             Component: DashboardPage,
+            children: [
+              {
+                path: "/profile",
+                Component: ProfilePage,
+              },
+              {
+                path: "/settings",
+                Component: SettingsPage,
+              },
+              {
+                path: "/stats",
+                Component: StatsPage,
+              },
+            ]
           }
         ]
       }
