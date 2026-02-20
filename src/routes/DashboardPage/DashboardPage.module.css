@@ -1,0 +1,17 @@
+.contentWrap {
+  display: flex;
+  gap: 40px;
+}
+
+.menuWrap {
+  padding: 20px;
+  border-radius: 20px;
+  background: #dcdcdc;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: start;
+}
