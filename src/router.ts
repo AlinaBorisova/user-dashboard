@@ -7,6 +7,7 @@ import { DashboardPage } from "./routes/DashboardPage/DashboardPage";
 import { ProfilePage } from "./routes/ProfilePage/ProfilePage";
 import { SettingsPage } from "./routes/SettingsPage/SettingsPage";
 import { StatsPage } from "./routes/StatsPage/StatsPage";
+import { profileLoader } from "./routes/ProfilePage/ProfilePage.loader";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
               {
                 path: "profile",
                 Component: ProfilePage,
+                loader: profileLoader
               },
               {
                 path: "settings",
@@ -44,7 +46,7 @@ export const router = createBrowserRouter([
           }
         ]
       }
-      
+
     ],
   },
 ]);
