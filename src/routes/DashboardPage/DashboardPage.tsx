@@ -4,7 +4,7 @@ import style from "./DashboardPage.module.css";
 
 export function DashboardPage() {
   const location = useLocation();
-  const isDashboardIndex = location.pathname === '/dashboard';
+  const isDashboardIndex = location.pathname == '/dashboard';
 
   return (
     <>
