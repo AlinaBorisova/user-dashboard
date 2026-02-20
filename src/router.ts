@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router";
 import { RootLayout } from "./routes/RootLayout/RootLayout";
 import { HomePage } from "./routes/HomePage/HomePage";
 import { LoginPage } from "./routes/LoginPage/LoginPage";
+import { ProtectedRoute } from "./routes/ProtectedRoute/ProtectedRoute";
+import { DashboardPage } from "./routes/DashboardPage/DashboardPage";
 
 export const router = createBrowserRouter([
   {
@@ -16,6 +18,16 @@ export const router = createBrowserRouter([
         path: "/login",
         Component: LoginPage,
       },
+      {
+        Component: ProtectedRoute,
+        children: [
+          {
+            path: "/dashboard",
+            Component: DashboardPage,
+          }
+        ]
+      }
+      
     ],
   },
 ]);
