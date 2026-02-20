@@ -1,0 +1,31 @@
+.settingsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: start;
+}
+
+.title {
+  margin: 0;
+}
+
+.text {
+  text-align: start;
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.button {
+  background: #646cf9;
+}

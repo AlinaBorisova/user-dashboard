@@ -37,6 +37,7 @@ export const router = createBrowserRouter([
               {
                 path: "settings",
                 Component: SettingsPage,
+                loader: profileLoader,
               },
               {
                 path: "stats",
