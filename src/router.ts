@@ -4,6 +4,9 @@ import { HomePage } from "./routes/HomePage/HomePage";
 import { LoginPage } from "./routes/LoginPage/LoginPage";
 import { ProtectedRoute } from "./routes/ProtectedRoute/ProtectedRoute";
 import { DashboardPage } from "./routes/DashboardPage/DashboardPage";
+import { ProfilePage } from "./routes/ProfilePage/ProfilePage";
+import { SettingsPage } from "./routes/SettingsPage/SettingsPage";
+import { StatsPage } from "./routes/StatsPage/StatsPage";
 
 export const router = createBrowserRouter([
   {
@@ -26,15 +29,15 @@ export const router = createBrowserRouter([
             Component: DashboardPage,
             children: [
               {
-                path: "/profile",
+                path: "profile",
                 Component: ProfilePage,
               },
               {
-                path: "/settings",
+                path: "settings",
                 Component: SettingsPage,
               },
               {
-                path: "/stats",
+                path: "stats",
                 Component: StatsPage,
               },
             ]
