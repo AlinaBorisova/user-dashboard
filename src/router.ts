@@ -8,6 +8,7 @@ import { ProfilePage } from "./routes/ProfilePage/ProfilePage";
 import { SettingsPage } from "./routes/SettingsPage/SettingsPage";
 import { StatsPage } from "./routes/StatsPage/StatsPage";
 import { profileLoader } from "./routes/ProfilePage/ProfilePage.loader";
+import { statsLoader } from "./routes/StatsPage/StatsPage.loader";
 
 export const router = createBrowserRouter([
   {
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
               {
                 path: "stats",
                 Component: StatsPage,
+                loader: statsLoader,
               },
             ]
           }
