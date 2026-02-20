@@ -1,6 +1,6 @@
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router";
-import { router } from "./router.ts";
+import { router } from "./router.tsx";
 import './App.css';
 import './index.css';
 

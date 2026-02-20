@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, createRoutesFromElements, Route } from "react-router";
 import { RootLayout } from "./routes/RootLayout/RootLayout";
 import { HomePage } from "./routes/HomePage/HomePage";
 import { LoginPage } from "./routes/LoginPage/LoginPage";
@@ -10,7 +10,23 @@ import { StatsPage } from "./routes/StatsPage/StatsPage";
 import { profileLoader } from "./routes/ProfilePage/ProfilePage.loader";
 import { statsLoader } from "./routes/StatsPage/StatsPage.loader";
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path="/" element={<RootLayout />}>
+      <Route index element={<HomePage />} />
+      <Route path="login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="dashboard" element={<DashboardPage />}>
+          <Route path="profile" element={<ProfilePage />} loader={profileLoader} />
+          <Route path="settings" element={<SettingsPage />} loader={profileLoader} />
+          <Route path="stats" element={<StatsPage />} loader={statsLoader} />
+        </Route>
+      </Route>
+    </Route>
+  )
+);
+
+/*export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
@@ -53,4 +69,4 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
-
+*/
