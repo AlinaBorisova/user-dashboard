@@ -1,12 +1,18 @@
 import styles from './LoginPage.module.css';
+import { useNavigate } from 'react-router';
 
 export function LoginPage() {
+  const navigate = useNavigate();
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
     console.log({'email': email, 'password': password});
+
+    localStorage.setItem('isAuthenticated', 'true');
+    navigate('/dashboard');
   }
 
   return (
