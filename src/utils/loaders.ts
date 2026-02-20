@@ -9,3 +9,20 @@ export const loadJsonArray = async <T>(path: string): Promise<T> => {
     throw new Response('Not Found', { status: 404 });
   }
 };
+
+
+export async function updateUserElem(path: string, userId: number, newName: string) {
+  const response = await fetch(`${path}${userId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      name: newName,
+    }),
+    headers: {
+      'Content-type': 'application/json; charset=UTF-8',
+    },
+  });
+
+  if (!response.ok) throw new Error("Error update data");
+  
+  return await response.json();
+};
